@@ -53,10 +53,37 @@ ScrollReveal().reveal(".steps__card", {
     interval: 500,
 });
 
-ScrollReveal().reveal(".explore__card", {
-    duration:1000,
-    interval: 500,
+// reveal ONLY visible cards initially
+ScrollReveal().reveal(".explore__card:not(.more-category)", {
+  duration: 1000,
+  interval: 200,
 });
+
+const toggleBtn = document.getElementById("toggleCategories");
+const moreCategories = document.querySelectorAll(".explore__card.more-category");
+
+let expanded = false;
+
+toggleBtn.addEventListener("click", () => {
+  expanded = !expanded;
+
+  moreCategories.forEach(card => {
+    card.style.display = expanded ? "block" : "none";
+  });
+
+  toggleBtn.innerText = expanded
+    ? "Show Less"
+    : "View All Categories";
+
+  // reveal animation when showing
+  if (expanded) {
+    ScrollReveal().reveal(".more-category", {
+      duration: 800,
+      interval: 150,
+    });
+  }
+});
+
 
 ScrollReveal().reveal(".job__card", {
     ...scrollRevealOption,
@@ -75,3 +102,5 @@ const swiper = new Swiper(".swiper", {
     disableOnInteraction: false,
   },
 });
+
+

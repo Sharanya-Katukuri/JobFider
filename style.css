@@ -349,6 +349,9 @@ nav{
     gap: 1rem;
 }
 
+
+
+
 .explore__card{
     padding: 1rem;
     border-radius: 5px;
@@ -368,6 +371,11 @@ nav{
     border-radius: 5px;
     transition: 0.3s;
 }
+/* hide extra categories initially */
+.more-category {
+  display: none;
+}
+
 
 .explore__card:nth-child(1) span {
     color: #f04a0c;
@@ -400,6 +408,22 @@ nav{
 .explore__card:nth-child(8) span {
     color: #3ac2ba;
     background-color: #f0fffe;
+}
+.explore__card:nth-child(9) span {
+    color: #f04a0c;
+    background-color: #f6efef;
+}
+.explore__card:nth-child(10) span {
+    color: #6a38c2;
+    background-color: #e9ddff;
+}
+.explore__card:nth-child(11) span {
+    color: #ff0101;
+    background-color: #fff2f2;
+}
+.explore__card:nth-child(12) span {
+    color: #fbbc09;
+    background-color: #fff8e3;
 }
 
 .explore__card:hover span{
@@ -745,5 +769,12 @@ nav{
     }
     .offer__grid{
         gap: 2rem;
+    }
+}
+
+/* FORCE mobile fix – do not remove */
+@media (max-width: 768px) {
+    .header__container > img {
+        display: none !important;
     }
 }

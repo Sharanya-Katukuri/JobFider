@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browse Jobs</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 40px 15px;
+  }
+
+  h1 {
+    text-align: center;
+    color: #6f42c1;
+    margin-bottom: 30px;
+  }
+
+  .jobs-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .job-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+
+  .company {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .company img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+  }
+
+  .job-meta {
+    font-size: 13px;
+    margin: 10px 0;
+    color: #777;
+  }
+
+  .apply-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 18px;
+    background: #6f42c1;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+  }
+
+  .modal-content {
+    background: #fff;
+    padding: 25px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+    position: relative;
+  }
+
+  .modal-content h3 {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .modal-content input,
+  .modal-content textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  textarea {
+    resize: none;
+  }
+
+  .submit-btn {
+    width: 100%;
+    background: #6f42c1;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+
+  .close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 22px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Browse Jobs</h1>
+
+<div class="jobs-container">
+
+  <!-- Google -->
+<div class="job-card">
+  <div class="company">
+    <img src="image/google.png" alt="Google">
+    <strong>Google</strong>
+  </div>
+  <h3>Frontend Developer</h3>
+  <p>
+    Build responsive and interactive user interfaces using HTML, CSS,
+    JavaScript, and React.
+  </p>
+  <div class="job-meta">
+    📍 Hyderabad • 💼 Full Time • 💰 ₹8–12 LPA
+  </div>
+  <button class="apply-btn" onclick="openApply('Google','Frontend Developer')">
+    Apply Now
+  </button>
+</div>
+
+<!-- Amazon -->
+<div class="job-card">
+  <div class="company">
+    <img src="image/amazon.png" alt="Amazon">
+    <strong>Amazon</strong>
+  </div>
+  <h3>Backend Developer</h3>
+  <p>
+    Develop scalable backend services using Node.js, APIs,
+    and cloud technologies.
+  </p>
+  <div class="job-meta">
+    📍 Bangalore • 💼 Full Time • 💰 ₹10–15 LPA
+  </div>
+  <button class="apply-btn" onclick="openApply('Amazon','Backend Developer')">
+    Apply Now
+  </button>
+</div>
+
+<!-- Microsoft -->
+<div class="job-card">
+  <div class="company">
+    <img src="image/microsoft.png" alt="Microsoft">
+    <strong>Microsoft</strong>
+  </div>
+  <h3>Software Engineer</h3>
+  <p>
+    Design, develop, and maintain high-performance applications
+    and enterprise systems.
+  </p>
+  <div class="job-meta">
+    📍 Hyderabad • 💼 Full Time • 💰 ₹12–18 LPA
+  </div>
+  <button class="apply-btn" onclick="openApply('Microsoft','Software Engineer')">
+    Apply Now
+  </button>
+</div>
+
+<!-- Netflix -->
+<div class="job-card">
+  <div class="company">
+    <img src="image/netflix.png" alt="Netflix">
+    <strong>Netflix</strong>
+  </div>
+  <h3>UI/UX Designer</h3>
+  <p>
+    Create intuitive user experiences and visually appealing
+    interfaces for web applications.
+  </p>
+  <div class="job-meta">
+    📍 Remote • 💼 Contract • 💰 ₹6–10 LPA
+  </div>
+  <button class="apply-btn" onclick="openApply('Netflix','UI/UX Designer')">
+    Apply Now
+  </button>
+</div>
+
+<!-- TCS -->
+<div class="job-card">
+  <div class="company">
+    <img src="image/tcs.png" alt="TCS">
+    <strong>TCS</strong>
+  </div>
+  <h3>Java Developer</h3>
+  <p>
+    Work on enterprise-level applications using Java, Spring Boot,
+    and MySQL in agile teams.
+  </p>
+  <div class="job-meta">
+    📍 Hyderabad • 💼 Full Time • 💰 ₹6–10 LPA
+  </div>
+  <button class="apply-btn" onclick="openApply('TCS','Java Developer')">
+    Apply Now
+  </button>
+</div>
+
+<!-- Infosys -->
+<div class="job-card">
+  <div class="company">
+    <img src="image/infosys.png" alt="Infosys">
+    <strong>Infosys</strong>
+  </div>
+  <h3>Python Developer</h3>
+  <p>
+    Develop backend services and automation scripts using Python,
+    Django, and REST APIs.
+  </p>
+  <div class="job-meta">
+    📍 Bangalore • 💼 Full Time • 💰 ₹7–11 LPA
+  </div>
+  <button class="apply-btn" onclick="openApply('Infosys','Python Developer')">
+    Apply Now
+  </button>
+</div>
+
+
+
+<!-- Apply Modal -->
+<div class="modal" id="applyModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeApply()">&times;</span>
+    <h3>Apply for Job</h3>
+
+    <form id="applyForm">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="text" id="linkedin" placeholder="LinkedIn Username" required>
+      <input type="text" id="github" placeholder="GitHub Username" required>
+      <textarea id="skills" rows="3" placeholder="Your Skills" required></textarea>
+      <input type="file" id="resume" accept=".pdf,.doc,.docx" required>
+
+      <button type="submit" class="submit-btn">Submit Application</button>
+    </form>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <h3>✅ Submitted Successfully</h3>
+    <p>Your application has been sent.</p>
+    <button class="submit-btn" onclick="closeSuccess()">OK</button>
+  </div>
+</div>
+
+<script>
+  const applyModal = document.getElementById("applyModal");
+  const successModal = document.getElementById("successModal");
+  let currentJob = {};
+
+  function openApply(company, role) {
+    currentJob = { company, role };
+    applyModal.style.display = "flex";
+  }
+
+  function closeApply() {
+    applyModal.style.display = "none";
+  }
+
+  function closeSuccess() {
+    successModal.style.display = "none";
+  }
+
+  document.getElementById("applyForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const application = {
+      company: currentJob.company,
+      role: currentJob.role,
+      name: name.value,
+      email: email.value,
+      linkedin: linkedin.value,
+      github: github.value,
+      skills: skills.value,
+      resume: resume.files[0].name,
+      appliedAt: new Date().toLocaleString()
+    };
+
+    let applications = JSON.parse(localStorage.getItem("applications")) || [];
+    applications.push(application);
+    localStorage.setItem("applications", JSON.stringify(applications));
+
+    applyModal.style.display = "none";
+    successModal.style.display = "flex";
+    this.reset();
+  });
+
+  window.onclick = function(e) {
+    if (e.target === applyModal) closeApply();
+    if (e.target === successModal) closeSuccess();
+  };
+</script>
+
+</body>
+</html>
